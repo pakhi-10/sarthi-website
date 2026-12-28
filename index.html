@@ -22,9 +22,8 @@
   <main>
     <!-- Hero -->
     <section class="section">
-      <div class="container">
-        <div class="hero-box">
-          <span class="section-label">Sarthi Academy</span>
+      <div class="container hero-grid">
+        <div class="hero-box reveal">
           <h1>Beyond Marks. Built for Real-World Readiness.</h1>
           <p class="lead">
             Sarthi Academy trains students in self-confidence, self-discipline, practical life skills,
@@ -36,13 +35,19 @@
             <a href="auth.html" class="btn btn-outline">Let's Connect</a>
           </div>
         </div>
+
+        <div class="photo-placeholder reveal">
+          <span class="photo-tag">Photo Spot 01 — Hero</span>
+          <p class="photo-suggestion">
+            Suggested picture: A mentor and student in a calm, focused 1-on-1 or small-group conversation—natural light, warm indoor setting, candid and genuine rather than a posed stock smile.
+          </p>
+        </div>
       </div>
     </section>
 
     <!-- Core Focus -->
     <section class="section" id="focus">
       <div class="container">
-        <span class="section-label">Core Focus</span>
         <h2>What Sarthi Focuses On</h2>
         <p class="lead">
           True success requires leadership, practical life skills, and career clarity alongside academic scores.
@@ -69,11 +74,18 @@
             <h3>Life Skills</h3>
             <p>Real-world skills standard school curricula overlook—decision-making, teamwork, and execution.</p>
           </div>
-          <div class="pillar-card">
+          <div class="pillar-card reveal">
             <div class="pillar-num">05 / CORE</div>
             <h3>Mentorship</h3>
             <p>Direct guidance and regular feedback loops to keep students focused and clear on their goals.</p>
           </div>
+        </div>
+
+        <div class="photo-placeholder banner-placeholder reveal">
+          <span class="photo-tag">Photo Spot 02 — Training in Action</span>
+          <p class="photo-suggestion">
+            Suggested picture: Students actively participating in a workshop, group discussion, or public-speaking drill—showing real engagement, posture, and peer collaboration.
+          </p>
         </div>
       </div>
     </section>
@@ -81,7 +93,6 @@
     <!-- Pyramid -->
     <section class="section" id="pyramid">
       <div class="container">
-        <span class="section-label">Training Levels</span>
         <h2>Structured Progression</h2>
         <p class="lead">
           Three structured levels built as a clear growth path. Select any level to sign up and view full course details, hours, instructors, assignments, and lesson plan flowcharts.
@@ -117,24 +128,66 @@
       </div>
     </section>
 
-    <!-- Outcomes -->
+    <!-- Student Voices Carousel -->
     <section class="section">
-      <div class="container">
-        <span class="section-label">Student Outcomes</span>
-        <h2>From Classroom Theory to Real-World Execution</h2>
-        <div class="outcomes-grid">
-          <div class="outcome-card">
-            <p>"The structured mentorship and activity-based sessions helped bridge the gap between classroom theory and real-world execution, giving me a clear career plan."</p>
-            <div class="outcome-city">Student — Jaipur</div>
+      <div class="container reveal">
+        <h2>Student Voices</h2>
+
+        <div class="carousel-shell" id="student-carousel">
+          <button type="button" class="carousel-side-btn carousel-prev-side" id="carousel-prev" aria-label="Previous quote">&lt;</button>
+
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="carousel-track">
+              <div class="carousel-slide">
+                <div class="student-portrait" title="Suggested picture: Natural headshot of Parikshit Agarwal">
+                  Student Portrait<br>(Parikshit Agarwal)
+                </div>
+                <p class="student-quote">
+                  "Sarthi Academy transformed how I see education. I learned leadership skills that no classroom could teach me. Now I'm confident about my future beyond just marks."
+                </p>
+                <div class="outcome-city">Parikshit Agarwal — Student, Jaipur</div>
+              </div>
+
+              <div class="carousel-slide">
+                <div class="student-portrait" title="Suggested picture: Natural headshot of Mohid Alam">
+                  Student Portrait<br>(Mohid Alam)
+                </div>
+                <p class="student-quote">
+                  "The mentorship program gave me clarity on my career path. I went from confused about my direction to having a concrete plan for real-world success."
+                </p>
+                <div class="outcome-city">Mohid Alam — Student, Chandigarh</div>
+              </div>
+
+              <div class="carousel-slide">
+                <div class="student-portrait" title="Suggested picture: Natural headshot of Vatsal Sharma">
+                  Student Portrait<br>(Vatsal Sharma)
+                </div>
+                <p class="student-quote">
+                  "This academy bridges the gap between traditional education and real-world readiness. The structured approach to skill development actually works."
+                </p>
+                <div class="outcome-city">Vatsal Sharma — Student, Jaipur</div>
+              </div>
+
+              <div class="carousel-slide">
+                <div class="student-portrait" title="Suggested picture: Natural headshot of Sneha Verma">
+                  Student Portrait<br>(Sneha Verma)
+                </div>
+                <p class="student-quote">
+                  "The experiential learning workshops showed me that life skills are just as important as academic knowledge. I feel truly prepared for what comes next."
+                </p>
+                <div class="outcome-city">Sneha Verma — Student, Bangalore</div>
+              </div>
+            </div>
           </div>
-          <div class="outcome-card">
-            <p>"Regular feedback loops and time-management tracking built consistent daily discipline and confidence in communication."</p>
-            <div class="outcome-city">Student — Chandigarh</div>
-          </div>
-          <div class="outcome-card">
-            <p>"Focused personal guidance removed confusion about future direction and strengthened decision-making."</p>
-            <div class="outcome-city">Student — Bangalore</div>
-          </div>
+
+          <button type="button" class="carousel-side-btn carousel-next-side" id="carousel-next" aria-label="Next quote">&gt;</button>
+        </div>
+
+        <div class="carousel-dots-row" id="carousel-dots">
+          <button type="button" class="carousel-dot active" data-index="0" aria-label="Quote 1"></button>
+          <button type="button" class="carousel-dot" data-index="1" aria-label="Quote 2"></button>
+          <button type="button" class="carousel-dot" data-index="2" aria-label="Quote 3"></button>
+          <button type="button" class="carousel-dot" data-index="3" aria-label="Quote 4"></button>
         </div>
 
         <div class="btn-group">

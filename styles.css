@@ -106,23 +106,44 @@ a {
 }
 
 .nav-links a {
+  position: relative;
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.03em;
   padding: 6px 2px;
-  border-bottom: 2px solid transparent;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: color 0.2s ease;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
-  border-bottom-color: var(--accent);
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
 }
 
 .nav-auth-pill {
   border: 1px solid var(--border);
   padding: 6px 12px !important;
   background-color: var(--surface);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.nav-auth-pill::after {
+  display: none !important;
+}
+
+.nav-auth-pill:hover {
+  background-color: var(--surface-alt);
+  transform: translateY(-1px);
 }
 
 /* Typography & Sections */
@@ -193,11 +214,12 @@ p {
   background: transparent;
   color: var(--text);
   font-family: inherit;
-  transition: transform 0.1s ease, background-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0 var(--border);
 }
 
 .btn-primary {
@@ -218,12 +240,63 @@ p {
   border-color: var(--border);
 }
 
-/* Hero */
+/* Hero Split Layout & Photo Placeholders */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr;
+  gap: 32px;
+  align-items: stretch;
+}
+
 .hero-box {
   border-left: 6px solid var(--accent);
   padding-left: 28px;
   padding-top: 8px;
   padding-bottom: 8px;
+}
+
+.photo-placeholder {
+  background-color: var(--surface);
+  border: 1px dashed var(--border);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 240px;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.photo-placeholder:hover {
+  background-color: var(--surface-alt);
+}
+
+.photo-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  background-color: var(--accent);
+  color: var(--accent-text);
+  margin-bottom: 12px;
+}
+
+.photo-suggestion {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.banner-placeholder {
+  margin-top: 28px;
+  min-height: 150px;
+}
+
+@media (max-width: 820px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* 5 Core Focus Grid */
@@ -239,6 +312,13 @@ p {
   border: 1px solid var(--border);
   border-top: 4px solid var(--teal);
   padding: 22px;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-top-color 0.22s ease, background-color 0.22s ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-3px);
+  border-top-color: var(--accent);
+  background-color: var(--surface-alt);
 }
 
 .pillar-num {
@@ -325,27 +405,136 @@ p {
 
 /* Responsive adjustments handled by SVG viewBox */
 
-/* Outcomes */
-.outcomes-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 16px;
+/* Student Voices Carousel (1 quote at a time, sliding transition, borderless) */
+.carousel-shell {
   margin-top: 24px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.outcome-card {
+.carousel-viewport {
+  flex: 1;
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.student-portrait {
+  width: 96px;
+  height: 96px;
+  border: 1px dashed var(--border);
   background-color: var(--surface);
-  border: 1px solid var(--border);
-  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  margin-bottom: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.student-quote {
+  font-size: 1.1rem;
+  max-width: 58ch;
+  margin-bottom: 14px;
 }
 
 .outcome-city {
   font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: var(--olive);
-  margin-top: 12px;
+}
+
+.carousel-side-btn {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50% !important;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.42;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.carousel-side-btn:hover {
+  opacity: 0.9;
+  background-color: var(--surface);
+}
+
+.carousel-dots-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.carousel-dot {
+  width: 24px;
+  height: 5px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.5;
+  transition: background-color 0.2s ease, width 0.2s ease, opacity 0.2s ease;
+}
+
+.carousel-dot.active {
+  background-color: var(--accent);
+  width: 36px;
+  opacity: 1;
+}
+
+/* Scroll Reveal Transitions */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .carousel-track {
+    transition: none;
+  }
 }
 
 /* Consultation Callout */

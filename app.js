@@ -329,4 +329,85 @@
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
   }
+
+  // Scroll reveal transitions
+  const revealEls = document.querySelectorAll(".reveal");
+  if (revealEls.length > 0 && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealEls.forEach(function (el) {
+      observer.observe(el);
+    });
+  } else {
+    revealEls.forEach(function (el) {
+      el.classList.add("is-visible");
+    });
+  }
+
+  // Student Voices sliding carousel (1 quote at a time)
+  const carousel = document.getElementById("student-carousel");
+  const track = document.getElementById("carousel-track");
+  if (carousel && track) {
+    const slides = track.querySelectorAll(".carousel-slide");
+    const dots = document.querySelectorAll(".carousel-dot");
+    const prevBtn = document.getElementById("carousel-prev");
+    const nextBtn = document.getElementById("carousel-next");
+    let current = 0;
+    let timer = null;
+
+    function goToSlide(idx) {
+      current = (idx + slides.length) % slides.length;
+      track.style.transform = "translateX(-" + current * 100 + "%)";
+      dots.forEach(function (d, i) {
+        d.classList.toggle("active", i === current);
+      });
+    }
+
+    function startAuto() {
+      stopAuto();
+      timer = setInterval(function () {
+        goToSlide(current + 1);
+      }, 5000);
+    }
+
+    function stopAuto() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        goToSlide(current - 1);
+        startAuto();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        goToSlide(current + 1);
+        startAuto();
+      });
+    }
+    dots.forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        const idx = parseInt(dot.getAttribute("data-index"), 10) || 0;
+        goToSlide(idx);
+        startAuto();
+      });
+    });
+
+    carousel.addEventListener("mouseenter", stopAuto);
+    carousel.addEventListener("mouseleave", startAuto);
+    startAuto();
+  }
 })();
