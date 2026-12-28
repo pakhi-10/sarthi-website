@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Enrollment — Sarthi Academy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">SARTHI</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#pyramid">Programs</a>
+        <a href="consultation.html">Free Trial Consultation</a>
+        <a href="auth.html" id="nav-auth-link" class="nav-auth-pill">Account</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="auth-box">
+          <span class="section-label" id="enroll-course-tag">Course Enrollment</span>
+          <h2 id="enroll-course-title">Student Details</h2>
+
+          <form id="enroll-form">
+            <div class="form-field">
+              <label for="student-name">Name of Student</label>
+              <input type="text" id="student-name" name="studentName" placeholder="Enter student name" required>
+            </div>
+
+            <div class="form-field">
+              <label for="student-email">Email</label>
+              <input type="email" id="student-email" name="email" placeholder="Enter email address" required>
+            </div>
+
+            <div class="form-field">
+              <label for="student-phone">Phone Number</label>
+              <input type="tel" id="student-phone" name="phone" placeholder="Enter phone number" required>
+            </div>
+
+            <div class="btn-group">
+              <button type="submit" class="btn btn-primary" style="width: 100%;" id="pay-now-btn">
+                Pay Now
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Sarthi Academy — Self-Confidence, Self-Discipline, Training, Life Skills &amp; Mentorship</span>
+      <a href="course.html">Back to Course Details</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

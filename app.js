@@ -4,103 +4,57 @@
 
   const COURSES = {
     "1": {
-      tag: "Level 1 / Foundation",
+      tag: "Level 1 / Course",
       title: "Leadership & Life Skills Training Program",
+      access: "Lifetime",
       description:
-        "An activity-based foundational program designed to help school and college students build core self-confidence, clear communication, public presence, and practical life skills that standard classrooms do not teach.",
-      hours: "24 Hours (12 Sessions x 2 Hours)",
-      mode: "Live Online / In-Person Group Sessions",
-      instructors: "Lead Life-Skills Trainer & Cohort Mentors (Instructor profiles to be assigned)",
-      assignments: [
-        {
-          title: "Communication & Public Speaking Drills",
-          detail: "Structured speaking exercises in front of peers to build clarity and composure.",
-          mode: "Mode: Live In-Session Activity"
-        },
-        {
-          title: "Daily Habit & Time Tracking Log",
-          detail: "Weekly tracking of study blocks, wake-up routine, and personal commitments.",
-          mode: "Mode: Offline Execution + Weekly Written Check-In"
-        },
-        {
-          title: "Team Decision-Making Scenarios",
-          detail: "Practical group exercises focused on responsibility and collaboration.",
-          mode: "Mode: Guided Group Workshop"
-        }
+        "A comprehensive program designed to enhance leadership skills and cultivate essential life skills for personal and professional development.",
+      highlights: [
+        "Interactive training sessions",
+        "Practical exercises and simulations",
+        "Expert guidance and mentorship"
       ],
-      flowchart: [
-        { step: "Stage 01", title: "Orientation & Baseline Check", desc: "Assess current confidence, communication habits, and daily routine." },
-        { step: "Stage 02", title: "Core Life Skills Modules", desc: "Structured sessions on self-confidence, active listening, and discipline." },
-        { step: "Stage 03", title: "Activity-Based Practice", desc: "Live speaking drills, scenario exercises, and peer collaboration." },
-        { step: "Stage 04", title: "Real-World Homework", desc: "Apply habits at home and school; submit weekly reflection logs." },
-        { step: "Stage 05", title: "Mentor Review & Completion", desc: "Feedback summary and readiness assessment for Level 2." }
-      ]
+      learn: [
+        "Effective Communication Skills",
+        "Strategic Decision-Making",
+        "Team Building and Collaboration"
+      ],
+      contact: "sarthi.graphy@gmail.com"
     },
     "2": {
-      tag: "Level 2 / Intermediate",
+      tag: "Level 2 / Course",
       title: "Personalized Leadership & Life Skill Training Program",
+      access: "Lifetime",
       description:
-        "An advanced, tailored training program focused on self-awareness, structured decision-making, emotional regulation, and real-world execution—adapting exercises to each student's specific strengths and gaps.",
-      hours: "36 Hours (18 Sessions x 2 Hours)",
-      mode: "Hybrid (Live Interactive Coaching + Guided Practice)",
-      instructors: "Senior Leadership Coach & Dedicated Program Mentor (Instructor profiles to be assigned)",
-      assignments: [
-        {
-          title: "Personal Decision-Making Casebooks",
-          detail: "Analyzing real academic and personal choices using structured frameworks.",
-          mode: "Mode: Digital / Written Submission + 1-on-1 Review"
-        },
-        {
-          title: "Accountability & Discipline Sprints",
-          detail: "14-day self-discipline challenges with measurable daily targets.",
-          mode: "Mode: Offline Daily Execution + Mentor Check-In"
-        },
-        {
-          title: "Leadership Execution Project",
-          detail: "Planning and leading a small initiative or presentation from start to finish.",
-          mode: "Mode: Practical Real-World Project + Live Presentation"
-        }
+        "A comprehensive training program that focuses on developing personalized leadership skills in various aspects of life, alongside enhancing essential life skills.",
+      highlights: [
+        "Customized leadership training",
+        "Practical life skill development"
       ],
-      flowchart: [
-        { step: "Stage 01", title: "Individual Skill Mapping", desc: "Identify specific communication, focus, and decision-making gaps." },
-        { step: "Stage 02", title: "Tailored Coaching Modules", desc: "Deep-dive sessions on self-awareness, leadership, and problem-solving." },
-        { step: "Stage 03", title: "Discipline Sprints", desc: "Structured 2-week execution cycles with daily accountability tracking." },
-        { step: "Stage 04", title: "Applied Leadership Project", desc: "Plan, execute, and present a real-world task with mentor feedback." },
-        { step: "Stage 05", title: "Progress Evaluation", desc: "Detailed parent-student review and transition plan to Level 3." }
-      ]
+      learn: [
+        "Effective Communication Skills",
+        "Strategic Decision Making",
+        "Emotional Intelligence Mastery"
+      ],
+      contact: "sarthi.graphy@gmail.com"
     },
     "3": {
-      tag: "Level 3 / Apex",
+      tag: "Level 3 / Course",
       title: "Personal Mentorship Program",
+      access: "Lifetime",
       description:
-        "A dedicated one-on-one mentorship program built around career clarity, long-term goal setting, time management, and sustained self-discipline—providing direct guidance and regular feedback loops.",
-      hours: "48 Hours (Ongoing 1-on-1 Mentorship & Weekly Reviews)",
-      mode: "1-on-1 Live Online / In-Person Mentorship",
-      instructors: "Principal Mentor & Career Clarity Advisor (Instructor profiles to be assigned)",
-      assignments: [
-        {
-          title: "Career & Academic Roadmap",
-          detail: "Researching pathways, clarifying strengths, and building a 12-month action plan.",
-          mode: "Mode: Written Roadmap + Live Mentor Strategy Session"
-        },
-        {
-          title: "Weekly Time-Management Audits",
-          detail: "Reviewing actual hours spent vs. planned priorities every week.",
-          mode: "Mode: Digital Log + Weekly 1-on-1 Review"
-        },
-        {
-          title: "Independent Execution Milestones",
-          detail: "Self-directed goals tracked over the mentorship cycle with regular feedback.",
-          mode: "Mode: Self-Directed Offline Work + Mentor Accountability"
-        }
+        "A personalized mentorship program designed to help you reach your full potential.",
+      highlights: [
+        "One-on-one guidance from experienced mentors",
+        "Customized learning plans tailored to your goals",
+        "Regular feedback and support to track your progress"
       ],
-      flowchart: [
-        { step: "Stage 01", title: "1-on-1 Diagnostic & Goal Setting", desc: "Define clear academic, personal, and career objectives." },
-        { step: "Stage 02", title: "Custom Discipline Architecture", desc: "Build a realistic weekly schedule, study system, and habit tracker." },
-        { step: "Stage 03", title: "Career Clarity & Pathway Planning", desc: "Explore options, remove confusion, and lock in concrete next steps." },
-        { step: "Stage 04", title: "Weekly Feedback Loops", desc: "Regular mentor check-ins to audit progress and correct course early." },
-        { step: "Stage 05", title: "Independent Readiness", desc: "Student operates with sustained self-discipline and clear direction." }
-      ]
+      learn: [
+        "Setting Clear Goals",
+        "Effective Time Management",
+        "Communication Skills"
+      ],
+      contact: "sarthi.graphy@gmail.com"
     }
   };
 
@@ -230,74 +184,44 @@
         btn.classList.toggle("active", btn.getAttribute("data-level") === levelKey);
       });
 
-      const assignmentsHtml = course.assignments
-        .map(function (a) {
-          return (
-            '<div class="assignment-card">' +
-            "<h4>" + escapeHtml(a.title) + "</h4>" +
-            "<p>" + escapeHtml(a.detail) + "</p>" +
-            '<span class="assignment-mode">' + escapeHtml(a.mode) + "</span>" +
-            "</div>"
-          );
+      const highlightsHtml = course.highlights
+        .map(function (item) {
+          return "<li>" + escapeHtml(item) + "</li>";
         })
         .join("");
 
-      const flowchartHtml = course.flowchart
-        .map(function (node, idx) {
-          const arrow =
-            idx < course.flowchart.length - 1
-              ? '<div class="flow-arrow" aria-hidden="true">' +
-                '<svg width="20" height="24" viewBox="0 0 20 24" fill="none">' +
-                '<line x1="10" y1="0" x2="10" y2="18" stroke="currentColor" stroke-width="2"/>' +
-                '<polyline points="4,13 10,20 16,13" fill="none" stroke="currentColor" stroke-width="2"/>' +
-                "</svg></div>"
-              : "";
-          return (
-            '<div class="flow-node">' +
-            '<div class="flow-step">' + escapeHtml(node.step) + "</div>" +
-            '<div class="flow-title">' + escapeHtml(node.title) + "</div>" +
-            '<p class="flow-desc">' + escapeHtml(node.desc) + "</p>" +
-            "</div>" +
-            arrow
-          );
+      const learnHtml = course.learn
+        .map(function (item) {
+          return "<li>" + escapeHtml(item) + "</li>";
         })
         .join("");
 
       courseContainer.innerHTML =
-        '<div class="callout-box">' +
-        '<span class="section-label">' + escapeHtml(course.tag) + "</span>" +
+        '<div class="course-detail-flow">' +
+        '<p class="course-meta-line">' + escapeHtml(course.tag) + " &middot; " + escapeHtml(course.access) + "</p>" +
         "<h2>" + escapeHtml(course.title) + "</h2>" +
         "<p>" + escapeHtml(course.description) + "</p>" +
+        "<h3>Key Highlights</h3>" +
+        "<ul>" + highlightsHtml + "</ul>" +
+        "<h3>What You Will Learn</h3>" +
+        "<ul>" + learnHtml + "</ul>" +
+        '<div class="course-blank-fields">' +
+        "<p><strong>Number of Hours:</strong></p>" +
+        "<p><strong>Mode:</strong></p>" +
+        "<p><strong>Instructors:</strong></p>" +
+        '<p><strong>Contact:</strong> <a href="mailto:' + escapeHtml(course.contact) + '">' + escapeHtml(course.contact) + "</a></p>" +
         "</div>" +
-        '<div class="specs-grid">' +
-        '<div class="spec-box"><div class="spec-label">Number of Hours</div><div class="spec-value">' + escapeHtml(course.hours) + "</div></div>" +
-        '<div class="spec-box"><div class="spec-label">Mode</div><div class="spec-value">' + escapeHtml(course.mode) + "</div></div>" +
-        '<div class="spec-box"><div class="spec-label">Instructors</div><div class="spec-value">' + escapeHtml(course.instructors) + "</div></div>" +
-        "</div>" +
-        "<h3>Assignments &amp; Homework (With Modes)</h3>" +
-        '<div class="assignments-list">' + assignmentsHtml + "</div>" +
-        '<div class="flowchart-wrap">' +
-        '<span class="section-label">Lesson Plan Flowchart</span>' +
-        "<h3>Step-by-Step Progression</h3>" +
-        '<div class="flowchart-track">' + flowchartHtml + "</div>" +
+        "<h3>Homework</h3>" +
+        "<h3>Lesson Plan</h3>" +
         "</div>" +
         '<div class="btn-group">' +
-        (isEnrolled
-          ? '<button type="button" class="btn btn-accent" disabled>Signed Up for Level ' + escapeHtml(levelKey) + " — Ready for Mentor Onboarding</button>"
-          : '<button type="button" class="btn btn-primary" id="enroll-btn">Sign Up for This Course</button>') +
-        '<a href="consultation.html" class="btn btn-outline">Free Trial Consultation Session</a>' +
-        '<button type="button" class="btn btn-outline" id="logout-btn">Sign Out</button>' +
+        '<button type="button" class="btn btn-primary" id="enroll-btn">Sign Up for This Course</button>' +
         "</div>";
 
       const enrollBtn = document.getElementById("enroll-btn");
       if (enrollBtn) {
         enrollBtn.addEventListener("click", function () {
-          const updated = getEnrolled();
-          if (updated.indexOf(activeLevel) === -1) {
-            updated.push(activeLevel);
-            saveEnrolled(updated);
-          }
-          renderCourse(activeLevel);
+          window.location.href = "enroll.html?level=" + encodeURIComponent(activeLevel);
         });
       }
 
@@ -319,6 +243,22 @@
     });
 
     renderCourse(activeLevel);
+  }
+
+  // Enrollment details page logic (enroll.html)
+  const enrollForm = document.getElementById("enroll-form");
+  if (enrollForm) {
+    const levelParam = getQueryParam("level") || "1";
+    const course = COURSES[levelParam] || COURSES["1"];
+    const tagEl = document.getElementById("enroll-course-tag");
+    const titleEl = document.getElementById("enroll-course-title");
+
+    if (tagEl) tagEl.textContent = course.tag;
+    if (titleEl) titleEl.textContent = course.title;
+
+    enrollForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+    });
   }
 
   function escapeHtml(str) {
