@@ -361,15 +361,41 @@ p {
   display: block;
 }
 
+.pyramid-svg-tier {
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+  filter: drop-shadow(0 3px 0 var(--border));
+}
+
 .pyramid-svg-tier polygon {
-  stroke: var(--bg);
-  stroke-width: 3;
+  stroke: var(--border);
+  stroke-width: 2;
   transition: opacity 0.15s ease;
   cursor: pointer;
 }
 
-.pyramid-svg-tier:hover polygon {
-  opacity: 0.88;
+.pyramid-svg-tier:hover {
+  transform: translateY(-4px);
+  filter: drop-shadow(0 7px 0 var(--border));
+}
+
+.pyramid-svg-tier:active {
+  transform: translateY(1px);
+  filter: drop-shadow(0 1px 0 var(--border));
+}
+
+.pyr-chevron {
+  fill: none;
+  stroke: #7a7a72;
+  stroke-width: 2;
+  stroke-linecap: square;
+  opacity: 0.45;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.pyramid-svg-tier:hover .pyr-chevron {
+  opacity: 0.78;
+  transform: translateY(2px);
 }
 
 .pyramid-svg-apex polygon {
