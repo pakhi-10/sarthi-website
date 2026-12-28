@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Who Is the Student? — Sarthi Academy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">SARTHI</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#pyramid">Programs</a>
+        <a href="consultation.html">Free Trial Consultation</a>
+        <a href="auth.html" id="nav-auth-link" class="nav-auth-pill">Sign Up / Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div id="student-choose-page">
+          <span class="section-label">Talk to a Mentor</span>
+          <p class="lead" style="font-weight: 500;">Choose so we can guide you to the next steps.</p>
+
+          <div class="btn-group">
+            <a href="student-next.html?type=school" class="btn btn-primary" data-requires-auth="true" data-next="student-next.html?type=school">School Student</a>
+            <a href="student-next.html?type=college" class="btn btn-outline" data-requires-auth="true" data-next="student-next.html?type=college">College Student</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Sarthi Academy — Self-Confidence, Self-Discipline, Training, Life Skills &amp; Mentorship</span>
+      <a href="index.html">Return to Home</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

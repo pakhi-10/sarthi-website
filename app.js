@@ -80,27 +80,63 @@
     localStorage.setItem(STORAGE_ENROLLED_KEY, JSON.stringify(list));
   }
 
-  function getQueryParam(key) {
+function getQueryParam(key) {
     const params = new URLSearchParams(window.location.search);
     return params.get(key);
+  }
+
+function safeNext(value) {
+  if (!value) return null;
+  if (value.startsWith("//")) return null;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(value)) {
+    try {
+      const url = new URL(value);
+      return url.hostname === "calendly.com" || url.hostname === "www.calendly.com" ? value : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  if (value.includes("://")) return null;
+  return value;
+}
+
+  function resolvePostAuthTarget() {
+    const next = safeNext(getQueryParam("next"));
+    const level = getQueryParam("level");
+    if (next) return next;
+    if (level) return "course.html?level=" + encodeURIComponent(level);
+    return "course.html?level=1";
   }
 
   // Update header auth link
   const navAuthLink = document.getElementById("nav-auth-link");
   const currentUser = getUser();
   if (navAuthLink && currentUser) {
-    navAuthLink.textContent = currentUser.name ? currentUser.name : "Signed In";
+    const displayName = currentUser.name ? currentUser.name : "Signed In";
+    navAuthLink.innerHTML =
+      '<svg class="nav-user-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="10"/>' +
+      '<circle cx="12" cy="9.5" r="3"/>' +
+      '<path d="M6.2 19.2c1.4-2.5 3.6-3.7 5.8-3.7s4.4 1.2 5.8 3.7"/>' +
+      "</svg>" +
+      '<span class="nav-user-name">' + escapeHtml(displayName) + "</span>";
     navAuthLink.href = "course.html";
   }
 
-  // Gate pyramid links if not signed in
+  // Gate protected links when not signed in
   document.querySelectorAll("[data-requires-auth='true']").forEach(function (el) {
     el.addEventListener("click", function (e) {
       const user = getUser();
-      const level = el.getAttribute("data-level") || "1";
-      if (!user) {
-        e.preventDefault();
-        window.location.href = "auth.html?level=" + encodeURIComponent(level);
+      if (user) return;
+      e.preventDefault();
+      const next = safeNext(el.getAttribute("data-next") || el.getAttribute("href"));
+      const level = el.getAttribute("data-level");
+      if (level) {
+        let target = "auth.html?level=" + encodeURIComponent(level);
+        if (next) target += "&next=" + encodeURIComponent(next);
+        window.location.href = target;
+      } else {
+        window.location.href = "auth.html?next=" + encodeURIComponent(next || "course.html?level=1");
       }
     });
   });
@@ -146,9 +182,28 @@
         JSON.stringify({ name: displayName, identifier: identifier, mode: mode })
       );
 
-      const targetLevel = getQueryParam("level") || "1";
-      window.location.href = "course.html?level=" + encodeURIComponent(targetLevel);
+      window.location.href = resolvePostAuthTarget();
     });
+  }
+
+  // Student type chooser and next-steps pages
+  const studentChoosePage = document.getElementById("student-choose-page");
+  if (studentChoosePage && !getUser()) {
+    window.location.href = "auth.html?next=student-choose.html";
+  }
+
+  const studentNextPage = document.getElementById("student-next-page");
+  if (studentNextPage) {
+    if (!getUser()) {
+      window.location.href = "auth.html?next=student-next.html";
+    } else {
+      const typeParam = getQueryParam("type");
+      const typeLabel =
+        typeParam === "college" ? "College Student" :
+        typeParam === "school" ? "School Student" : "Student";
+      const label = document.getElementById("selected-student-type");
+      if (label) label.textContent = "You selected: " + typeLabel + ".";
+    }
   }
 
   // Course page logic
