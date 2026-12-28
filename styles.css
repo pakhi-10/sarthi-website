@@ -1,0 +1,581 @@
+/* Sarthi Academy — Design System
+   Light Mode: #FAF4D3, #393A10, #5A9367, #D1AC00, #69A297
+   Dark Mode:  #131311, #20201c, #afb231, #75ab81, #ceccc0, #eecd31, #619288
+   Automatic browser theme detection. Sharp architectural edges (0px radius). No emojis. */
+
+:root {
+  --bg: #FAF4D3;
+  --surface: #F3ECC2;
+  --surface-alt: #EBE2B0;
+  --text: #393A10;
+  --text-muted: #52531C;
+  --border: #393A10;
+  --border-subtle: #69A297;
+  --primary: #5A9367;
+  --primary-text: #FAF4D3;
+  --accent: #D1AC00;
+  --accent-text: #393A10;
+  --teal: #69A297;
+  --olive: #393A10;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131311;
+    --surface: #20201c;
+    --surface-alt: #282822;
+    --text: #ceccc0;
+    --text-muted: #a6a498;
+    --border: #619288;
+    --border-subtle: #619288;
+    --primary: #75ab81;
+    --primary-text: #131311;
+    --accent: #eecd31;
+    --accent-text: #131311;
+    --teal: #619288;
+    --olive: #afb231;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+  border-left: 4px solid var(--accent);
+  padding-left: 12px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  border-bottom-color: var(--accent);
+}
+
+.nav-auth-pill {
+  border: 1px solid var(--border);
+  padding: 6px 12px !important;
+  background-color: var(--surface);
+}
+
+/* Typography & Sections */
+.section {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--olive);
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 4px;
+  margin-bottom: 16px;
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 16px 0;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--text);
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+p {
+  margin: 0 0 16px 0;
+  color: var(--text);
+}
+
+.lead {
+  font-size: 1.125rem;
+  color: var(--text-muted);
+  max-width: 68ch;
+}
+
+/* Buttons */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  transition: transform 0.1s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--primary-text);
+  border-color: var(--primary);
+}
+
+.btn-accent {
+  background-color: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.btn-outline {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* Hero */
+.hero-box {
+  border-left: 6px solid var(--accent);
+  padding-left: 28px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+/* 5 Core Focus Grid */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.pillar-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--teal);
+  padding: 22px;
+}
+
+.pillar-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--olive);
+  margin-bottom: 8px;
+}
+
+.pillar-card p {
+  margin-bottom: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* Pyramid Structure — SVG Triangle Divided into 3 Parts */
+.pyramid-svg-wrap {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+}
+
+.pyramid-svg {
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  display: block;
+}
+
+.pyramid-svg-tier polygon {
+  stroke: var(--bg);
+  stroke-width: 3;
+  transition: opacity 0.15s ease;
+  cursor: pointer;
+}
+
+.pyramid-svg-tier:hover polygon {
+  opacity: 0.88;
+}
+
+.pyramid-svg-apex polygon {
+  fill: var(--accent);
+}
+
+.pyramid-svg-mid polygon {
+  fill: var(--primary);
+}
+
+.pyramid-svg-base polygon {
+  fill: var(--teal);
+}
+
+.pyramid-svg text {
+  text-anchor: middle;
+  font-family: inherit;
+  pointer-events: none;
+}
+
+.pyramid-svg-apex text {
+  fill: var(--accent-text);
+}
+
+.pyramid-svg-mid text,
+.pyramid-svg-base text {
+  fill: var(--primary-text);
+}
+
+.pyr-title {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.pyr-sub {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pyr-tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+/* Responsive adjustments handled by SVG viewBox */
+
+/* Outcomes */
+.outcomes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.outcome-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px;
+}
+
+.outcome-city {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--olive);
+  margin-top: 12px;
+}
+
+/* Consultation Callout */
+.callout-box {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--accent);
+  padding: 28px;
+  margin: 24px 0;
+}
+
+.callout-highlight {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+/* Auth Page */
+.auth-box {
+  max-width: 480px;
+  margin: 48px auto;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  padding: 28px;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.auth-tab {
+  padding: 12px;
+  background: var(--bg);
+  color: var(--text);
+  border: none;
+  border-right: 1px solid var(--border);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-tab:last-child {
+  border-right: none;
+}
+
+.auth-tab.active {
+  background-color: var(--primary);
+  color: var(--primary-text);
+}
+
+.form-field {
+  margin-bottom: 16px;
+}
+
+.form-field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.form-field input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.form-field input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+.status-banner {
+  background-color: var(--surface-alt);
+  border: 1px solid var(--primary);
+  border-left: 5px solid var(--primary);
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+}
+
+/* Course Details Page */
+.level-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.level-tab {
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.level-tab.active {
+  background-color: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.spec-box {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  padding: 18px;
+}
+
+.spec-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--olive);
+  margin-bottom: 6px;
+}
+
+.spec-value {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.assignments-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin: 20px 0 32px 0;
+}
+
+.assignment-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--teal);
+  padding: 16px;
+}
+
+.assignment-mode {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+}
+
+/* Lesson Plan Flowchart */
+.flowchart-wrap {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  padding: 24px;
+  margin: 24px 0;
+}
+
+.flowchart-track {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  margin-top: 16px;
+}
+
+.flow-node {
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--primary);
+  background-color: var(--bg);
+  padding: 14px 18px;
+}
+
+.flow-step {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--olive);
+}
+
+.flow-title {
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 2px 0 4px 0;
+}
+
+.flow-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.flow-arrow {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0;
+}
+
+.flow-arrow svg {
+  display: block;
+}
+
+/* Footer */
+.site-footer {
+  padding: 32px 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}

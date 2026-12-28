@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Details &amp; Sign-Up — Sarthi Academy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">SARTHI</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#pyramid">Programs</a>
+        <a href="consultation.html">Free Trial Consultation</a>
+        <a href="auth.html" id="nav-auth-link" class="nav-auth-pill">Account</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div id="user-greeting" class="status-banner" style="display: none;"></div>
+
+        <span class="section-label">Program Details &amp; Enrollment</span>
+        <h1>Select a Training Level</h1>
+
+        <div class="level-tabs" id="level-tabs">
+          <button type="button" class="level-tab active" data-level="1">Level 1: Leadership &amp; Life Skills</button>
+          <button type="button" class="level-tab" data-level="2">Level 2: Personalized Training</button>
+          <button type="button" class="level-tab" data-level="3">Level 3: Personal Mentorship</button>
+        </div>
+
+        <div id="course-content">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Sarthi Academy — Self-Confidence, Self-Discipline, Training, Life Skills &amp; Mentorship</span>
+      <a href="consultation.html">Free Trial Consultation Session</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

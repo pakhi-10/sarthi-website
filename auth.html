@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up / Login — Sarthi Academy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">SARTHI</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#pyramid">Programs</a>
+        <a href="consultation.html">Free Trial Consultation</a>
+        <a href="auth.html" id="nav-auth-link" class="nav-auth-pill active">Sign Up / Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="auth-box">
+          <span class="section-label">Access Sarthi Programs</span>
+          <h2 id="auth-heading">Create Your Account</h2>
+          <p id="auth-subtext">
+            Sign up or log in to view full course descriptions, hours, instructor details, assignments, and lesson plan flowcharts.
+          </p>
+
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab active" data-mode="signup">Sign Up</button>
+            <button type="button" class="auth-tab" data-mode="login">Login</button>
+          </div>
+
+          <form id="auth-form">
+            <div class="form-field" id="name-field">
+              <label for="auth-name">Full Name (Parent or Student)</label>
+              <input type="text" id="auth-name" name="name" placeholder="Enter full name" required>
+            </div>
+
+            <div class="form-field">
+              <label for="auth-identifier">Phone Number or Username</label>
+              <input type="text" id="auth-identifier" name="identifier" placeholder="Enter phone number or username" required>
+            </div>
+
+            <div class="form-field">
+              <label for="auth-password">Password</label>
+              <input type="password" id="auth-password" name="password" placeholder="Enter password" required>
+            </div>
+
+            <div class="btn-group">
+              <button type="submit" class="btn btn-primary" style="width: 100%;" id="auth-submit">
+                Sign Up &amp; View Course Details
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Sarthi Academy — Frontend Demo Session</span>
+      <a href="index.html">Return to Home</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
